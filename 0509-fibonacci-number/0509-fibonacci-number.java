@@ -1,12 +1,20 @@
 class Solution {
     public int fib(int n) {
-        // Base case 
-        if(n == 0) return 0;
-        if(n == 1) return 1;
+        HashMap<Integer,Integer> dp = new HashMap<>();
 
-        int ans1 = fib(n-2);
-        int ans2 = fib(n-1);
+        return slove(n,dp);
+    }
+    private int slove(int n , HashMap<Integer,Integer> dp) {
+        if (n <= 1) return n;
 
-        return ans1 + ans2;
+        if(dp.containsKey(n)) {
+            return dp.get(n);
+        }
+
+        int result = slove(n-1,dp) + slove(n-2,dp);
+
+        dp.put(n,result);
+
+        return result;
     }
 }
