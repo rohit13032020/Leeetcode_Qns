@@ -3,6 +3,7 @@ class Solution {
         HashMap<Integer,Integer> dp = new HashMap<>();
         return slove(n,dp);
     }
+    
     private int slove(int n , HashMap<Integer,Integer> dp) {
         if(n <= 1) return n;
         if(dp.containsKey(n)) {
