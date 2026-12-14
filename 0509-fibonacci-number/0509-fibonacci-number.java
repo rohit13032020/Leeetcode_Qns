@@ -1,16 +1,18 @@
 class Solution {
     public int fib(int n) {
-        HashMap<Integer,Integer> dp = new HashMap<>();
-        return slove(n,dp);
+       if(n == 0  || n == 1) {
+        return n;
+      }
+      int[] dp = new int[n+1];
+      return helper(n,dp);
     }
-    
-    private int slove(int n , HashMap<Integer,Integer> dp) {
-        if(n <= 1) return n;
-        if(dp.containsKey(n)) {
-            return dp.get(n);
-        }
-        int result = slove(n-1,dp) + slove(n-2,dp);
-        dp.put(n,result);
-        return result;
+    public int helper(int n,int[] dp) {
+     dp[0] = 0;
+     dp[1] = 1;
+
+     for(int i = 2; i <=n ; i++) {
+        dp[i] = dp[i-1] + dp[i-2];
+     }
+     return dp[n];
     }
 }
